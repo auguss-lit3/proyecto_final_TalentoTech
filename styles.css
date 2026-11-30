@@ -1,0 +1,308 @@
+:root {
+    --color-fondo: #F9F8F6;
+    --color-texto: #4A3B32;
+    --color-acento: #6B8E6A;
+    --color-secundario: #C88A58;
+    --color-blanco: #FFFFFF;
+}
+.slabo-13px-regular {
+    font-family: "Slabo 13px", serif;
+    font-weight: 400;
+    font-style: normal;
+}
+.fleur-de-leah-regular {
+  font-family: "Fleur De Leah", cursive;
+  font-weight: 400;
+  font-style: normal;
+}
+
+* {
+    box-sizing:border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body{
+    background-color: var(--color-fondo);
+    font-family: "Slabo 13px";
+    color: var(--color-texto);
+}
+
+/*Header y nav*/
+
+header{
+    background-color: var(--color-acento);
+    display:flex;
+    justify-content: space-between;
+    align-items:center;
+    padding: 10px;
+}
+header h1{
+    font-family: "Fleur De Leah";
+    font-size: 60px;
+    padding-left: 20px;
+}
+header nav ul{
+    display:flex;
+    list-style:none;
+    gap: 20px;
+}
+header nav a{
+    text-decoration: none;
+    color: var(--color-blanco);
+}
+header nav a:hover {
+    color: var(--color-texto);
+}
+
+/* Home */
+
+.home {
+    background-color: var(--color-blanco);
+}
+
+.home_contenedor {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 48px;
+
+    max-width: 1200px;
+    min-height: 70vh;
+    margin: 0 auto;
+    padding: 48px 24px;
+}
+
+.home_contenido {
+    flex: 1;
+}
+
+.home_contenido h1 {
+    font-size: 48px;
+    line-height: 1.15;
+    margin-bottom: 24px;
+}
+
+.home_contenido p {
+    font-size: 18px;
+    line-height: 1.7;
+    margin-bottom: 28px;
+}
+
+.boton {
+    display: inline-block;
+    background-color: var(--color-acento);
+    color: var(--color-blanco);
+    text-decoration: none;
+    padding: 12px 24px;
+    border-radius: 6px;
+}
+
+.inicio_imagen {
+    flex: 1;
+    min-width: 0;
+}
+
+.inicio_imagen img {
+    display: block;
+    width: 100%;
+    height: 510px;
+    object-fit: cover;
+    border-radius: 22px;
+}
+/*Productos*/
+.productos{
+    padding-bottom: 50px;
+    padding-top: 50px;
+}
+.productos h2{
+    text-align: center;
+}
+.subtitulo{
+    text-align: center;
+}
+.productos_container{
+    justify-content: center;
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+.card{
+    padding: 30px;
+    width: 280px;
+}
+.card img {
+    display: block;
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+/*Productos animaciones*/
+.card img{
+    transition: transform 0.3s ease; 
+}
+.card img:hover {
+    transform: scale(1.1); 
+}
+.card:hover{
+    color:#6B8E6A;
+}
+/*Productos animaciones*/
+
+.card h3{
+    text-align: center;
+    padding: 10px;
+}
+.precio{
+    text-align: center;
+    padding: 10px;
+    color: var(--color-acento);
+    font-size: large;
+}
+
+/*Reseñas*/
+.resenas h2{
+    text-align: center;
+    padding: 20px;
+}
+.resenas{
+    padding: 40px;
+}
+.resena{
+    background-color: var(--color-blanco);
+    padding: 20px;
+    transition: transform 0.3s ease; 
+    border-radius: 25px;
+}
+/*Reseñas animaciones*/
+.resena:hover{
+    transform: scale(1.05); 
+}
+/*Reseñas animaciones*/
+.resenas_container{
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+}
+.resena p{
+    color: var(--color-acento);
+}
+
+/*Contacto*/
+.contacto{
+    padding: 80px;
+}
+.contacto h2{
+    text-align: center;
+    font-family: "Fleur de Leah";
+    font-size: 70px;
+}
+.contacto p{
+    text-align: center;
+    padding: 5px;
+    padding-bottom: 20px;
+}
+.contacto_container{
+    border-color: var(--color-texto);
+    border-radius: 30px;
+    background-color: var(--color-blanco);
+    max-width: 1600px;
+    margin: auto;
+    padding: 35px;
+    border: 1px solid;
+}
+.campo{
+    margin:auto;
+    padding-bottom: 15px;
+    display: flex;
+    flex-direction: column;
+}
+.contacto_container textarea,
+.contacto_container input{
+    width: 100%;
+    height: 50px;
+    padding: 8px;
+    border-radius: 10px;
+}
+.contacto_container textarea{
+    height: 90px;
+}
+
+.contacto_container button{
+    background-color: var(--color-acento);
+    color: var(--color-blanco);
+    padding: 10px;
+    border-radius: 20px;
+    border: var(--color-texto) solid 1px;
+    font-family: "Slabo 13px";
+}
+
+.contacto_container button:hover{
+    color: var(--color-texto);
+    background-color: #86a385;
+}
+.contacto_container textarea:hover,
+.contacto_container input:hover{
+    border-color:#5c534e
+}
+
+/*Footer*/
+
+footer{
+    background-color: var(--color-texto);
+    color: var(--color-fondo);
+    padding: 25px;
+    text-align: center;
+    font-size: 15px;
+}
+.logo{
+    font-family: "Fleur de Leah";
+    font-size: 70px;
+}
+.logo_subtitle{
+    padding-bottom: 15px;
+    font-style: italic;
+}
+.logo_final{
+    border-top: var(--color-fondo) solid 1px;
+    padding-top: 15px;
+    font-size: 12px;
+    opacity: 50%;
+}
+/*Media queries*/
+@media screen and (max-width: 500px) {
+    .contacto{
+        padding: 20px;
+    }
+    .card{
+        width: auto;
+    }
+    .home_contenedor{
+        flex-direction: column;
+    }
+    .inicio_imagen img{
+        height: 300px;
+    }
+    header {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    header h1 {
+        font-size: 48px;
+        padding-left: 0;
+    }
+
+    header nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+    .resenas {
+        padding: 25px 20px;
+    }
+
+    .resenas_container {
+        grid-template-columns: 1fr;
+    }
+}
