@@ -3,184 +3,154 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lite Coffee, Cafes para aliviar el momento</title>
+    <title>LiteStore | Tienda online de productos</title>
+    <meta name="description" content="LiteStore: tienda online con una gran variedad de productos. Agregalos al carrito y simulá tu compra.">
+    <meta name="author" content="Augusto López">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
     <!-- Archivo CSS externo -->
     <link rel="stylesheet" href="styles.css">
-    <!-- Archivo Google fonts externo -->
+
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fleur+De+Leah&family=Slabo+13px&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Michroma&display=swap" rel="stylesheet">
+    <!-- Javascript -->
     <script src="script.js" defer></script>
 </head>
 
 <body>
+    <a href="#contenido" class="saltar">Saltar al contenido</a>
 
     <header>
-        <h1>Lite Coffee</h1>
-        <nav>
+        <a href="#home" class="logo-header">LiteStore</a>
+        <nav aria-label="Navegación principal">
             <ul>
                 <li><a href="#home">Home</a></li>
                 <li><a href="#productos">Productos</a></li>
                 <li><a href="#resenas">Reseñas</a></li>
                 <li><a href="#contacto">Contacto</a></li>
+                <li>
+                    <a href="#carrito">
+                        Carrito (<span id="contador-carrito" aria-live="polite">0</span>)
+                    </a>
+                </li>
             </ul>
         </nav>
     </header>
-    <main>
-        
-            <section id="home" class="home">
-                <div class="home_contenedor">
-                    <div class="home_contenido">
-                        <h1>Un cafe para aliviar el momento</h1>
-                        <p>
-                            Descubrí nuestros cafés de especialidad,
-                            seleccionados para acompañar esos momentos de relax.
-                        </p>
 
-                        <a href="#productos" class="boton">
-                            Ver productos
-                        </a>
-                    </div>
+    <main id="contenido">
 
-                    <div class="inicio_imagen">
-                        <img src="img/cafe-portada.jpg"
-                            alt="Taza de café sobre una mesa">
-                    </div>
+        <section id="home" class="home">
+            <div class="home_contenedor">
+                <div class="home_contenido">
+                    <h1>Todo lo que buscás, en un solo lugar</h1>
+                    <p>
+                        Descubrí nuestra selección de productos y armá tu carrito
+                        en pocos pasos.
+                    </p>
+                    <a href="#productos" class="boton">Ver productos</a>
                 </div>
-            </section>
 
-        <!-- PRODUCTOS: SE ORGANIZARÁ CON FLEXBOX -->
-        <section id="productos" class="productos">
-            <h2>Nuestros productos</h2>
-
-            <p class="subtitulo">Elegí tu próximo momento Lite.</p>
-
-            <div class="productos_container">
-
-                <article class="card">
-                    <img src="img/cafe-origen.jpg"
-                        alt="Bolsa de café de origen">
-
-                    <div class="card-contenido">
-                        <h3>Café de origen</h3>
-                        <p>Café seleccionado de sabor intenso y aroma único.</p>
-                        <p class="precio">$8.500</p>
-                    </div>
-                </article>
-
-                <article class="card">
-                    <img src="img/blend-casa.jpg"
-                        alt="Paquete de blend de café">
-
-                    <div class="card-contenido">
-                        <h3>Blend de la casa</h3>
-                        <p>Una mezcla equilibrada para disfrutar todos los días.</p>
-                        <p class="precio">$7.900</p>
-                    </div>
-                </article>
-
-                <article class="card">
-                    <img src="img/taza.jpg"
-                        alt="Taza artesanal de cerámica">
-
-                    <div class="card-contenido">
-                        <h3>Taza artesanal</h3>
-                        <p>El complemento ideal para tu ritual cafetero.</p>
-                        <p class="precio">$12.000</p>
-                    </div>
-                </article>
-
+                <div class="inicio_imagen">
+                    <img src="img/portada.jpg" alt="Selección de productos de la tienda">
+                </div>
             </div>
         </section>
 
+        <!-- PRODUCTOS: FLEXBOX -->
+        <section id="productos" class="productos" aria-labelledby="titulo-productos">
+            <h2 id="titulo-productos">Nuestros productos</h2>
+            <p class="subtitulo">Elegí lo que más te guste y sumalo al carrito.</p>
 
-        <!-- RESEÑAS: SE ORGANIZARÁ CON CSS GRID -->
-        <section id="resenas" class="resenas">
-            <h2>Lo que dicen nuestros clientes</h2>
+            <div class="productos_container" id="productos_container"></div>
+        </section>
+
+        <!-- CARRITO: se completa con JS en el Paso 3 -->
+        <section id="carrito" class="carrito" aria-labelledby="titulo-carrito">
+            <h2 id="titulo-carrito">Tu carrito</h2>
+
+            <p id="carrito-vacio" class="carrito_vacio">Tu carrito está vacío.</p>
+
+            <ul id="lista-carrito" class="list-group"></ul>
+
+            <div class="carrito_resumen">
+                <p class="carrito_total">Total: <strong id="total-carrito">$0.00</strong></p>
+                <div class="carrito_botones">
+                    <button type="button" id="btn-vaciar" class="btn btn-outline-secondary">
+                        Vaciar carrito
+                    </button>
+                    <button type="button" id="btn-comprar" class="btn btn-success">
+                        Finalizar compra
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- RESEÑAS: CSS GRID -->
+        <section id="resenas" class="resenas" aria-labelledby="titulo-resenas">
+            <h2 id="titulo-resenas">Lo que dicen nuestros clientes</h2>
 
             <div class="resenas_container">
-
                 <article class="resena">
                     <h3>Lucía</h3>
-                    <p>★★★★★</p>
-                    <blockquote>
-                        Un café increíble y una presentación hermosa.
-                    </blockquote>
+                    <p aria-label="5 de 5 estrellas">★★★★★</p>
+                    <blockquote>Muy buena atención y el envío llegó rápido.</blockquote>
                 </article>
 
                 <article class="resena">
                     <h3>Juan</h3>
-                    <p>★★★★★</p>
-                    <blockquote>
-                        Se nota la calidad de los productos. Muy recomendable.
-                    </blockquote>
+                    <p aria-label="5 de 5 estrellas">★★★★★</p>
+                    <blockquote>Se nota la calidad de los productos. Muy recomendable.</blockquote>
                 </article>
 
                 <article class="resena">
                     <h3>Lucas</h3>
-                    <p>★★★★★</p>
-                    <blockquote>
-                        Encontré mi nuevo café favorito.
-                    </blockquote>
+                    <p aria-label="5 de 5 estrellas">★★★★★</p>
+                    <blockquote>Comprar fue fácil y encontré justo lo que buscaba.</blockquote>
                 </article>
-
             </div>
         </section>
 
+        <!-- CONTACTO: FORMSPREE -->
+        <section id="contacto" class="contacto" aria-labelledby="titulo-contacto">
+            <h2 id="titulo-contacto">Hablemos</h2>
 
-        <!-- CONTACTO: FORMULARIO CON FORMSPREE -->
-        <section id="contacto" class="contacto">
-            <h2>Hablemos</h2>
+            <p>¿Tenés alguna consulta? Completá el formulario y escribinos.</p>
 
-            <p>
-                ¿Tenés alguna consulta? Completá el formulario
-                y escribinos!
-            </p>
-
-            <form class="contacto_container" action="https://formspree.io/f/xljgnpqe"
-                method="POST">
+            <form class="contacto_container" action="https://formspree.io/f/xljgnpqe" method="POST">
 
                 <div class="campo">
                     <label for="nombre">Nombre</label>
-                    <input type="text"
-                        id="nombre"
-                        name="nombre"
-                        required>
+                    <input type="text" id="nombre" name="nombre" autocomplete="name" required>
                 </div>
 
                 <div class="campo">
                     <label for="email">Correo electrónico</label>
-                    <input type="email"
-                        id="email"
-                        name="email"
-                        required>
+                    <input type="email" id="email" name="email" autocomplete="email" required>
                 </div>
 
                 <div class="campo">
                     <label for="mensaje">Mensaje</label>
-                    <textarea id="mensaje"
-                            name="mensaje"
-                            rows="5"
-                            required></textarea>
+                    <textarea id="mensaje" name="mensaje" rows="5" required></textarea>
                 </div>
 
-                <button type="submit">Enviar mensaje</button>
+                <p id="mensaje-form" role="status"></p>
 
+                <button type="submit">Enviar mensaje</button>
             </form>
         </section>
 
     </main>
 
-
-    <!-- PIE DE PÁGINA -->
     <footer>
-        <p class="logo">Lite Coffee</p>
-
-        <p class="logo_subtitle">Relajate y creá recuerdos, taza a taza...</p>
-
-        <p class="logo_final">&copy; 2026 Lite Coffee. Todos los derechos reservados.</p>
+        <p class="logo">LiteStore</p>
+        <p class="logo_subtitle">Tu tienda online de confianza.</p>
+        <p class="logo_final">&copy; 2026 LiteStore. Todos los derechos reservados.</p>
     </footer>
 
 </body>
-
 </html>

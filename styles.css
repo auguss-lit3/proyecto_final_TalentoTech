@@ -1,17 +1,14 @@
 :root {
-    --color-fondo: #F9F8F6;
-    --color-texto: #4A3B32;
-    --color-acento: #6B8E6A;
-    --color-secundario: #C88A58;
+    --color-fondo: #F4F6FA;
+    --color-texto: #1F2937;
+    --color-acento: #2563EB;
+    --color-secundario: #0EA5E9;
+    --color-oscuro: #0F172A;
     --color-blanco: #FFFFFF;
+    --color-estrella: #F59E0B;
 }
-.slabo-13px-regular {
-    font-family: "Slabo 13px", serif;
-    font-weight: 400;
-    font-style: normal;
-}
-.fleur-de-leah-regular {
-  font-family: "Fleur De Leah", cursive;
+.michroma-regular {
+  font-family: "Michroma", sans-serif;
   font-weight: 400;
   font-style: normal;
 }
@@ -30,35 +27,41 @@ body{
 
 /*Header y nav*/
 
-header{
-    background-color: var(--color-acento);
-    display:flex;
+header {
+    background-color: var(--color-oscuro);
+    display: flex;
     justify-content: space-between;
-    align-items:center;
-    padding: 10px;
+    align-items: center;
+    padding: 14px 24px;
 }
-header h1{
-    font-family: "Fleur De Leah";
-    font-size: 60px;
-    padding-left: 20px;
+.logo-header {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--color-blanco);
+    font-family: "michroma", sans-serif;
+    text-decoration: none;
+    padding-left: 0;
 }
 header nav ul{
     display:flex;
     list-style:none;
     gap: 20px;
+    padding-top: 10px;
 }
 header nav a{
     text-decoration: none;
+    font-family: "michroma", sans-serif;
     color: var(--color-blanco);
 }
 header nav a:hover {
-    color: var(--color-texto);
+    color: var(--color-secundario);
 }
 
 /* Home */
 
 .home {
-    background-color: var(--color-blanco);
+    background: linear-gradient(135deg, var(--color-oscuro), #1E40AF);
+    color: var(--color-blanco);
 }
 
 .home_contenedor {
@@ -66,7 +69,7 @@ header nav a:hover {
     justify-content: space-between;
     align-items: center;
     gap: 48px;
-
+    font-family: "michroma", sans-serif;
     max-width: 1200px;
     min-height: 70vh;
     margin: 0 auto;
@@ -97,7 +100,14 @@ header nav a:hover {
     padding: 12px 24px;
     border-radius: 6px;
 }
-
+.home .boton {
+    background-color: var(--color-blanco);
+    color: var(--color-oscuro);
+    font-weight: 600;
+}
+.home .boton:hover {
+    background-color: #E0E7FF;
+}
 .inicio_imagen {
     flex: 1;
     min-width: 0;
@@ -245,19 +255,68 @@ header nav a:hover {
 .contacto_container input:hover{
     border-color:#5c534e
 }
+/* Accesibilidad */
+.saltar {
+    position: absolute;
+    left: -9999px;
+}
+.saltar:focus {
+    left: 10px;
+    top: 10px;
+    z-index: 1000;
+    background: var(--color-blanco);
+    color: var(--color-texto);
+    padding: 8px 12px;
+    border-radius: 6px;
+}
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid var(--color-secundario);
+    outline-offset: 2px;
+}
 
+/* Carrito */
+.carrito {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 50px 24px;
+}
+.carrito h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+.carrito_vacio {
+    text-align: center;
+}
+.carrito_resumen {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+.carrito_total {
+    font-size: 22px;
+}
+.carrito_botones {
+    display: flex;
+    gap: 10px;
+}
 /*Footer*/
 
-footer{
-    background-color: var(--color-texto);
+footer {
+    background-color: var(--color-oscuro);
     color: var(--color-fondo);
     padding: 25px;
     text-align: center;
     font-size: 15px;
 }
-.logo{
-    font-family: "Fleur de Leah";
-    font-size: 70px;
+.logo {
+    font-size: 28px;
+    font-weight: 700;
 }
 .logo_subtitle{
     padding-bottom: 15px;
@@ -269,40 +328,67 @@ footer{
     font-size: 12px;
     opacity: 50%;
 }
-/*Media queries*/
-@media screen and (max-width: 500px) {
-    .contacto{
-        padding: 20px;
-    }
-    .card{
-        width: auto;
-    }
-    .home_contenedor{
+/* Media queries */
+
+/* Tablets y menores */
+@media screen and (max-width: 768px) {
+    .home_contenedor {
         flex-direction: column;
+        gap: 32px;
+        min-height: auto;
     }
-    .inicio_imagen img{
-        height: 300px;
+    .inicio_imagen {
+        width: 100%;
     }
+    .inicio_imagen img {
+        height: 340px;
+    }
+    .resenas_container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .contacto {
+        padding: 40px 24px;
+    }
+}
+
+/* Celulares */
+@media screen and (max-width: 500px) {
     header {
         flex-direction: column;
         gap: 12px;
     }
-
-    header h1 {
-        font-size: 48px;
-        padding-left: 0;
+    .logo-header {
+        font-size: 24px;
     }
-
     header nav ul {
         flex-wrap: wrap;
         justify-content: center;
         gap: 12px;
     }
+    .home_contenido h1 {
+        font-size: 32px;
+    }
+    .inicio_imagen img {
+        height: 260px;
+    }
+    .card {
+        width: auto;
+    }
     .resenas {
         padding: 25px 20px;
     }
-
     .resenas_container {
         grid-template-columns: 1fr;
+    }
+    .contacto {
+        padding: 20px;
+    }
+    .carrito_resumen {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+    }
+    .carrito_botones {
+        flex-direction: column;
     }
 }
