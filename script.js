@@ -1,6 +1,8 @@
 const contenedorProductos=document.getElementById("productos_container")
+const contenedorContadorCarrito=document.getElementById("contador-carrito")
 let productos=[]
-let carrito=[]
+let carrito=JSON.parse(localStorage.getItem("carritoGuardado")) || [];
+actualizarContador()
 async function obtenerProductos(){
     try {
         const respuestaProductosApi = await fetch("https://fakestoreapi.com/products")
@@ -31,10 +33,34 @@ function mostrarProductos(listaProductos){
         
     });
 }
-function agregarAlCarrito(){
-    const botonAgregar=document.getElementById("btn-comprar")
+function guardarCarrito(){
+    localStorage.setItem("carritoGuardado", JSON.stringify(carrito))
 }
-function vaciarCarrito(){
+function actualizarContador(){
+    let total=0
+    carrito.forEach(producto => {
+        total += producto.cantidad
+    contenedorContadorCarrito.textContent = total
+    });
+}
+function agregarAlCarrito(idProducto){
+    const productoElegido=productos.find((producto) => producto.id === idProducto)
     
+    
+    const productoEncontrado=carrito.find((producto)=>producto.id === idProducto)
+    if (productoEncontrado){
+        productoEncontrado.cantidad+=1
+    }
+    else{
+        carrito.push({ ...productoElegido, cantidad: 1 })
+    }
+    guardarCarrito()
+    actualizarContador()
+    console.log(carrito)
+}
+
+function vaciarCarrito(){
+
 }
 obtenerProductos();
+actualizarContador()
