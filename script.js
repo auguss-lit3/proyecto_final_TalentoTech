@@ -1,8 +1,12 @@
 const contenedorProductos=document.getElementById("productos_container")
 const contenedorContadorCarrito=document.getElementById("contador-carrito")
+const contenedorListaCarrito=document.getElementById("lista-carrito")
+const contenedorCarritoVacio=document.getElementById("carrito-vacio")
+const contenedorTotalCarrito=document.getElementById("total-carrito")
+
 let productos=[]
 let carrito=JSON.parse(localStorage.getItem("carritoGuardado")) || [];
-actualizarContador()
+
 async function obtenerProductos(){
     try {
         const respuestaProductosApi = await fetch("https://fakestoreapi.com/products")
@@ -17,7 +21,31 @@ async function obtenerProductos(){
         alert("ERROR: error al obtener los productos")
     }
 }
-
+function mostrarCarrito(){
+    contenedorListaCarrito.innerHTML="";
+    let total=0
+    
+    if (carrito.length === 0){
+        contenedorCarritoVacio.hidden=false
+    }
+    else{
+        contenedorCarritoVacio.hidden=true
+        carrito.forEach(producto => {
+            const subtotal=producto.price*producto.cantidad
+            contenedorListaCarrito.innerHTML +=
+            `
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                <img src="${producto.image}" alt="${producto.title}">
+                <span>${producto.title}</span>
+                <span>$${producto.price.toFixed(2)}x${producto.cantidad}</span>
+                <strong>Subtotal: $${subtotal.toFixed(2)}</strong>
+            </li>
+            `
+        total+=subtotal
+        });
+    }
+    contenedorTotalCarrito.textContent="$"+total.toFixed(2)
+}
 function mostrarProductos(listaProductos){
     contenedorProductos.innerHTML = "";
     listaProductos.forEach((producto) => {
@@ -40,8 +68,8 @@ function actualizarContador(){
     let total=0
     carrito.forEach(producto => {
         total += producto.cantidad
-    contenedorContadorCarrito.textContent = total
     });
+    contenedorContadorCarrito.textContent = total
 }
 function agregarAlCarrito(idProducto){
     const productoElegido=productos.find((producto) => producto.id === idProducto)
@@ -56,11 +84,13 @@ function agregarAlCarrito(idProducto){
     }
     guardarCarrito()
     actualizarContador()
+    mostrarCarrito()
     console.log(carrito)
 }
 
 function vaciarCarrito(){
 
 }
+mostrarCarrito();
 obtenerProductos();
 actualizarContador()

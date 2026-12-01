@@ -300,7 +300,7 @@ header nav a:hover {
     border-radius: 6px;
     z-index: 2000;
 }
-}
+
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
@@ -318,6 +318,11 @@ textarea:focus-visible {
 .carrito h2 {
     text-align: center;
     margin-bottom: 20px;
+}
+.carrito img {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
 }
 .carrito_vacio {
     text-align: center;
