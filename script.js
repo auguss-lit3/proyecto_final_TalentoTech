@@ -7,6 +7,8 @@ const contenedorTotalCarrito=document.getElementById("total-carrito")
 let productos=[]
 let carrito=JSON.parse(localStorage.getItem("carritoGuardado")) || [];
 
+
+
 async function obtenerProductos(){
     try {
         const respuestaProductosApi = await fetch("https://fakestoreapi.com/products")
@@ -21,6 +23,40 @@ async function obtenerProductos(){
         alert("ERROR: error al obtener los productos")
     }
 }
+function cambiarCantidad(id, cambio){
+    
+    const productoCarrito=carrito.find((item) => item.id === id)
+    productoCarrito.cantidad+=cambio
+    if(productoCarrito.cantidad<=0){
+        eliminarProducto(id)
+    }
+    guardarCarrito()
+    actualizarContador()
+    mostrarCarrito()
+}
+function eliminarProducto(id){
+    const carritoNuevo=[]
+    carrito.forEach((item) => {
+        if (item.id!==id) {
+            carritoNuevo.push(item)
+        }
+        
+    });
+    carrito=carritoNuevo
+    guardarCarrito()
+    actualizarContador()
+    mostrarCarrito()
+}
+function vaciarCarrito(){
+    carrito = []
+
+    guardarCarrito()
+    actualizarContador()
+    mostrarCarrito()
+}
+
+
+
 function mostrarCarrito(){
     contenedorListaCarrito.innerHTML="";
     let total=0
@@ -39,6 +75,9 @@ function mostrarCarrito(){
                 <span>${producto.title}</span>
                 <span>$${producto.price.toFixed(2)}x${producto.cantidad}</span>
                 <strong>Subtotal: $${subtotal.toFixed(2)}</strong>
+                <button onclick="cambiarCantidad(${producto.id}, 1)" class="btn btn-sm btn-outline-secondary" aria-label="Agregar una unidad">+</button>
+                <button onclick="cambiarCantidad(${producto.id}, -1)" class="btn btn-sm btn-outline-secondary" aria-label="Quitar una unidad">-</button>
+                <button onclick="eliminarProducto(${producto.id})" class="btn btn-sm btn-outline-danger" aria-label="Eliminar producto">Eliminar producto</button>
             </li>
             `
         total+=subtotal
@@ -88,9 +127,6 @@ function agregarAlCarrito(idProducto){
     console.log(carrito)
 }
 
-function vaciarCarrito(){
-
-}
 mostrarCarrito();
 obtenerProductos();
 actualizarContador()
