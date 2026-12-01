@@ -7,11 +7,6 @@
     --color-blanco: #FFFFFF;
     --color-estrella: #F59E0B;
 }
-.michroma-regular {
-  font-family: "Michroma", sans-serif;
-  font-weight: 400;
-  font-style: normal;
-}
 
 * {
     box-sizing:border-box;
@@ -19,10 +14,19 @@
     padding: 0;
 }
 
-body{
+body {
+    font-family: "Inter", sans-serif;
     background-color: var(--color-fondo);
-    font-family: "Slabo 13px";
     color: var(--color-texto);
+}
+/*Fonts de identidad*/
+.logo-header,
+.logo,
+header nav a,
+h1,
+h2 {
+    font-family: "Michroma", sans-serif;
+    font-weight: 400;
 }
 
 /*Header y nav*/
@@ -36,9 +40,7 @@ header {
 }
 .logo-header {
     font-size: 26px;
-    font-weight: 700;
     color: var(--color-blanco);
-    font-family: "michroma", sans-serif;
     text-decoration: none;
     padding-left: 0;
 }
@@ -46,11 +48,9 @@ header nav ul{
     display:flex;
     list-style:none;
     gap: 20px;
-    padding-top: 10px;
 }
 header nav a{
     text-decoration: none;
-    font-family: "michroma", sans-serif;
     color: var(--color-blanco);
 }
 header nav a:hover {
@@ -69,7 +69,6 @@ header nav a:hover {
     justify-content: space-between;
     align-items: center;
     gap: 48px;
-    font-family: "michroma", sans-serif;
     max-width: 1200px;
     min-height: 70vh;
     margin: 0 auto;
@@ -81,8 +80,8 @@ header nav a:hover {
 }
 
 .home_contenido h1 {
-    font-size: 48px;
-    line-height: 1.15;
+    font-size: 34px;
+    line-height: 1.25;
     margin-bottom: 24px;
 }
 
@@ -130,6 +129,7 @@ header nav a:hover {
 }
 .subtitulo{
     text-align: center;
+    font-size: small;
 }
 .productos_container{
     justify-content: center;
@@ -161,20 +161,39 @@ header nav a:hover {
 /*Productos animaciones*/
 
 .card h3 {
+    font-family: "Inter", sans-serif;
     font-size: 16px;
     font-weight: 600;
     text-align: center;
     padding: 10px;
-    font-family: "michroma";
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
 }
-.precio{
+.precio {
+    font-family: "Inter", sans-serif;
+    font-weight: 700;
     text-align: center;
     padding: 10px;
     color: var(--color-acento);
-    font-size: large;
-    font-family: "michroma";
+    font-size: 18px;
+}
+.btn-agregar {
+    margin-top: auto;
+    background-color: var(--color-acento);
+    color: var(--color-blanco);
+    border: none;
+    border-radius: 20px;
+    padding: 10px 18px;
+    cursor: pointer;
+    font-family: "Inter", sans-serif;
+    font-weight: 600;
 }
 
+.btn-agregar:hover {
+    background-color: #1D4ED8;
+}
 /*Reseñas*/
 .resenas h2{
     text-align: center;
@@ -200,7 +219,7 @@ header nav a:hover {
     gap: 20px;
 }
 .resena p{
-    color: var(--color-acento);
+    color: var(--color-estrella);
 }
 
 /*Contacto*/
@@ -209,8 +228,7 @@ header nav a:hover {
 }
 .contacto h2{
     text-align: center;
-    font-family: "Fleur de Leah";
-    font-size: 70px;
+    font-size: 32px;
 }
 .contacto p{
     text-align: center;
@@ -249,16 +267,16 @@ header nav a:hover {
     padding: 10px;
     border-radius: 20px;
     border: var(--color-texto) solid 1px;
-    font-family: "Slabo 13px";
+    font-family: "Inter", sans-serif;
 }
 
 .contacto_container button:hover{
     color: var(--color-texto);
-    background-color: #86a385;
+    background-color: var(--color-acento);
 }
 .contacto_container textarea:hover,
 .contacto_container input:hover{
-    border-color:#5c534e
+    border-color: var(--color-secundario)
 }
 /* Accesibilidad */
 .saltar {
@@ -321,7 +339,6 @@ footer {
 }
 .logo {
     font-size: 28px;
-    font-weight: 700;
 }
 .logo_subtitle{
     padding-bottom: 15px;
@@ -377,7 +394,8 @@ footer {
         height: 260px;
     }
     .card {
-        width: auto;
+        width: 100%;
+        padding: 20px;
     }
     .resenas {
         padding: 25px 20px;

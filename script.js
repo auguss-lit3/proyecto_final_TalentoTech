@@ -1,6 +1,6 @@
 const contenedorProductos=document.getElementById("productos_container")
 let productos=[]
-
+let carrito=[]
 async function obtenerProductos(){
     try {
         const respuestaProductosApi = await fetch("https://fakestoreapi.com/products")
@@ -25,14 +25,16 @@ function mostrarProductos(listaProductos){
             <img src="${producto.image}" alt="${producto.title}">
             <h3>${producto.title}</h3>
             <p class="precio">Precio: $${producto.price.toFixed(2)}</p>
-            <button onclick="agregarAlCarrito(${producto.id}") class="btn-agregar">Añadir al carrito</button>
+            <button onclick="agregarAlCarrito(${producto.id})" class="btn-agregar">Añadir al carrito</button>
             
         </article>`
         
     });
 }
 function agregarAlCarrito(){
+    const botonAgregar=document.getElementById("btn-comprar")
+}
+function vaciarCarrito(){
     
 }
-
 obtenerProductos();
