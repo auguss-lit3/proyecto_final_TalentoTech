@@ -141,11 +141,12 @@ header nav a:hover {
     padding: 30px;
     width: 280px;
 }
+
 .card img {
     display: block;
     width: 100%;
     height: 220px;
-    object-fit: cover;
+    object-fit: contain;
 }
 /*Productos animaciones*/
 .card img{
@@ -155,19 +156,23 @@ header nav a:hover {
     transform: scale(1.1); 
 }
 .card:hover{
-    color:#6B8E6A;
+    color: var(--color-acento);
 }
 /*Productos animaciones*/
 
-.card h3{
+.card h3 {
+    font-size: 16px;
+    font-weight: 600;
     text-align: center;
     padding: 10px;
+    font-family: "michroma";
 }
 .precio{
     text-align: center;
     padding: 10px;
     color: var(--color-acento);
     font-size: large;
+    font-family: "michroma";
 }
 
 /*Reseñas*/
