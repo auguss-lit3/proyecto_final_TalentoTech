@@ -74,7 +74,7 @@
             <h2 id="titulo-carrito">Tu carrito</h2>
 
             <p id="carrito-vacio" class="carrito_vacio">Tu carrito está vacío.</p>
-
+            <div id="mensaje-compra" class="alert alert-success" role="alert" hidden></div>
             <ul id="lista-carrito" class="list-group"></ul>
 
             <div class="carrito_resumen">
@@ -121,7 +121,7 @@
 
             <p>¿Tenés alguna consulta? Completá el formulario y escribinos.</p>
 
-            <form class="contacto_container" action="https://formspree.io/f/xljgnpqe" method="POST">
+            <form id="form-contacto" class="contacto_container" action="https://formspree.io/f/xljgnpqe" method="POST" novalidate>
 
                 <div class="campo">
                     <label for="nombre">Nombre</label>
@@ -138,7 +138,7 @@
                     <textarea id="mensaje" name="mensaje" rows="5" required></textarea>
                 </div>
 
-                <p id="mensaje-form" role="status"></p>
+                <p class="text-danger"id="mensaje-form" role="status"></p>
 
                 <button type="submit">Enviar mensaje</button>
             </form>

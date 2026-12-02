@@ -1,8 +1,41 @@
+/*DOM*/
 const contenedorProductos=document.getElementById("productos_container")
 const contenedorContadorCarrito=document.getElementById("contador-carrito")
 const contenedorListaCarrito=document.getElementById("lista-carrito")
 const contenedorCarritoVacio=document.getElementById("carrito-vacio")
 const contenedorTotalCarrito=document.getElementById("total-carrito")
+const contenedorMensajeCompra=document.getElementById("mensaje-compra")
+const contenedorForm=document.getElementById("form-contacto")
+const contenedorNombreForm=document.getElementById("nombre")
+const contenedorEmailForm=document.getElementById("email")
+const contenedorMensajeForm=document.getElementById("mensaje")
+const contenedorMensajeFormStatus=document.getElementById("mensaje-form")
+/* */
+contenedorForm.addEventListener("submit", (evento) => {
+
+    if (contenedorNombreForm.value.trim() === "") {          
+        contenedorMensajeFormStatus.textContent = "Ingresá tu nombre."
+        evento.preventDefault()
+        return
+    }
+
+    if (!contenedorEmailForm.value.includes("@")) {         
+        contenedorMensajeFormStatus.textContent = "Ingresá un correo válido."
+        evento.preventDefault()
+        return
+    }
+
+    if (contenedorMensajeForm.value.trim() === "") {                       
+        contenedorMensajeFormStatus.textContent = "Escribí tu mensaje."
+        evento.preventDefault()
+        return
+    }
+
+    contenedorMensajeFormStatus.textContent = ""                    
+})
+
+
+
 
 let productos=[]
 let carrito=JSON.parse(localStorage.getItem("carritoGuardado")) || [];
@@ -54,7 +87,16 @@ function vaciarCarrito(){
     actualizarContador()
     mostrarCarrito()
 }
-
+function comprarCarrito(){
+    if (carrito.length===0){
+        alert("Carrito vacio! Agregue productos para avanzar")
+        return
+    }
+    const totalCompra=contenedorTotalCarrito.textContent
+    vaciarCarrito()
+    contenedorMensajeCompra.textContent=`Compra completada! Total: ${totalCompra}`
+    contenedorMensajeCompra.hidden=false
+}
 
 
 function mostrarCarrito(){
@@ -111,6 +153,7 @@ function actualizarContador(){
     contenedorContadorCarrito.textContent = total
 }
 function agregarAlCarrito(idProducto){
+    contenedorMensajeCompra.hidden=true
     const productoElegido=productos.find((producto) => producto.id === idProducto)
     
     
@@ -124,7 +167,6 @@ function agregarAlCarrito(idProducto){
     guardarCarrito()
     actualizarContador()
     mostrarCarrito()
-    console.log(carrito)
 }
 
 mostrarCarrito();
