@@ -172,7 +172,8 @@ header nav a:hover {
     font-size: 16px;
     font-weight: 600;
     text-align: center;
-    padding: 10px;
+    padding: 0;
+    margin: 10px 0;
     display: -webkit-box;
     -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
@@ -246,6 +247,7 @@ header nav a:hover {
     border-color: var(--color-texto);
     border-radius: 30px;
     background-color: var(--color-blanco);
+    
     max-width: 1600px;
     margin: auto;
     padding: 35px;
@@ -278,8 +280,8 @@ header nav a:hover {
 }
 
 .contacto_container button:hover{
-    color: var(--color-texto);
-    background-color: var(--color-acento);
+    color: var(--color-blanco);
+    background-color: #1D4ED8;
 }
 .contacto_container textarea:hover,
 .contacto_container input:hover{
@@ -293,7 +295,6 @@ header nav a:hover {
 .saltar:focus {
     left: 10px;
     top: 10px;
-    z-index: 1000;
     background: var(--color-blanco);
     color: var(--color-texto);
     padding: 8px 12px;
@@ -323,6 +324,7 @@ textarea:focus-visible {
     width: 60px;
     height: 60px;
     object-fit: contain;
+    flex-shrink: 0;
 }
 .carrito_vacio {
     text-align: center;
@@ -341,6 +343,18 @@ textarea:focus-visible {
 .carrito_botones {
     display: flex;
     gap: 10px;
+}
+.carrito .list-group-item {
+    gap: 10px;
+}
+
+.carrito_titulo {
+    flex: 1;
+    min-width: 0;
+}
+.carrito_acciones {
+    display: flex;
+    gap: 6px;
 }
 /*Footer*/
 
@@ -365,7 +379,16 @@ footer {
     opacity: 50%;
 }
 /* Media queries */
-
+@media (prefers-reduced-motion: reduce) {
+    .card img,
+    .resena {
+        transition: none;
+    }
+    .card img:hover,
+    .resena:hover {
+        transform: none;
+    }
+}
 /* Tablets y menores */
 @media screen and (max-width: 768px) {
     .home_contenedor {
@@ -409,9 +432,29 @@ footer {
     .inicio_imagen img {
         height: 260px;
     }
+    .productos_container {
+        gap: 12px;
+        padding: 0 12px;
+    }
     .card {
-        width: 100%;
-        padding: 20px;
+        width: calc(50% - 6px);
+        padding: 12px;
+    }
+    .card img {
+        height: 130px;
+    }
+    .card h3 {
+        font-size: 13px;
+        padding: 0;
+        margin: 6px 0;
+    }
+    .precio {
+        font-size: 15px;
+        padding: 6px 0;
+    }
+    .btn-agregar {
+        font-size: 13px;
+        padding: 8px 10px;
     }
     .resenas {
         padding: 25px 20px;
@@ -429,5 +472,18 @@ footer {
     }
     .carrito_botones {
         flex-direction: column;
+    }
+    .carrito .list-group-item {
+        flex-wrap: wrap;
+    }
+    .carrito_titulo {
+        flex: 1 1 calc(100% - 80px);
+    }
+    .carrito_precio {
+        flex: 1;
+    }
+    .carrito_acciones {
+    width: 100%;
+    justify-content: flex-end;
     }
 }

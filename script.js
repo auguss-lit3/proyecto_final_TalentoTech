@@ -113,13 +113,15 @@ function mostrarCarrito(){
             contenedorListaCarrito.innerHTML +=
             `
             <li class="list-group-item d-flex justify-content-between align-items-center">
-                <img src="${producto.image}" alt="${producto.title}">
-                <span>${producto.title}</span>
-                <span>$${producto.price.toFixed(2)}x${producto.cantidad}</span>
+                <img src="${producto.image}" loading="lazy" alt="${producto.title}">
+                <span class="carrito_titulo">${producto.title}</span>
+                <span class="carrito_precio">$${producto.price.toFixed(2)}x${producto.cantidad}</span>
                 <strong>Subtotal: $${subtotal.toFixed(2)}</strong>
-                <button onclick="cambiarCantidad(${producto.id}, 1)" class="btn btn-sm btn-outline-secondary" aria-label="Agregar una unidad">+</button>
-                <button onclick="cambiarCantidad(${producto.id}, -1)" class="btn btn-sm btn-outline-secondary" aria-label="Quitar una unidad">-</button>
-                <button onclick="eliminarProducto(${producto.id})" class="btn btn-sm btn-outline-danger" aria-label="Eliminar producto">Eliminar producto</button>
+                <div class="carrito_acciones">
+                    <button onclick="cambiarCantidad(${producto.id}, 1)" class="btn btn-sm btn-outline-dark" aria-label="Agregar una unidad de ${producto.title}">+</button>
+                    <button onclick="cambiarCantidad(${producto.id}, -1)" class="btn btn-sm btn-outline-dark" aria-label="Quitar una unidad de ${producto.title}">-</button>
+                    <button onclick="eliminarProducto(${producto.id})" class="btn btn-sm btn-outline-danger" aria-label="Eliminar producto: ${producto.title}">Eliminar</button>
+                </div>
             </li>
             `
         total+=subtotal
@@ -133,10 +135,10 @@ function mostrarProductos(listaProductos){
         contenedorProductos.innerHTML+=`
         <article class="card">
             
-            <img src="${producto.image}" alt="${producto.title}">
-            <h3>${producto.title}</h3>
+            <img src="${producto.image}" loading="lazy" alt="${producto.title}">
+            <h3 title="${producto.title}">${producto.title}</h3>
             <p class="precio">Precio: $${producto.price.toFixed(2)}</p>
-            <button onclick="agregarAlCarrito(${producto.id})" class="btn-agregar">Añadir al carrito</button>
+            <button onclick="agregarAlCarrito(${producto.id})" aria-label="Añadir al carrito: ${producto.title}" class="btn-agregar">Añadir al carrito</button>
             
         </article>`
         
