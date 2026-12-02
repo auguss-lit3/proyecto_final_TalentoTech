@@ -1,54 +1,91 @@
-# pre_entrega_TalentoTech
+# LiteStore 🛍️
 
-Lite Coffee
+## Descripción del proyecto
 
-## Descripción
-Lite Coffee es un sitio web desarrollado para una marca de cafetería ficticia. Hecho como una forma de expandir el alcance de la marca, principalmente para presentar sus productos y tener una forma de contactarse con la marca.
-El sitio cuenta con una presentación de la marca, un catálogo de productos, reseñas de clientes y un formulario de contacto.
+LiteStore es una tienda online desarrollada como proyecto final integrador del curso Front-End JS de Talento Tech.
+
+El proyecto consiste en una página web de e-commerce que permite visualizar un catálogo de productos obtenido desde una API REST, agregarlos a un carrito de compras y simular la finalización de una compra.
+
+Además, cuenta con una sección de reseñas de clientes y un formulario de contacto para que los usuarios puedan realizar consultas.
+
+## Enlaces del proyecto
+
+- **Tienda online:** [Ver LiteStore](https://auguss-lit3.github.io/proyecto_final_TalentoTech/)
+- **Repositorio de GitHub:** [Ver código fuente](https://github.com/auguss-lit3/proyecto_final_TalentoTech)
 
 ## Tecnologías utilizadas
-HTML5: utilizado para darle una estructura al contenido del sitio.
 
-CSS3: utilizado para diseñar la interfaz, definir los colores, las tipografías y los efectos visuales.
+- **HTML5:** estructura del sitio mediante etiquetas semánticas.
+- **CSS3:** estilos, diseño visual y adaptación a diferentes dispositivos.
+- **JavaScript:** interactividad, manipulación del DOM y funcionalidades del carrito.
+- **Bootstrap 5.3.3:** recursos y clases para los componentes visuales.
+- **Google Fonts:** tipografías Inter y Michroma.
+- **Fetch API:** obtención de productos desde Fake Store API.
+- **LocalStorage:** almacenamiento del carrito de compras en el navegador.
+- **Formspree:** recepción de mensajes del formulario de contacto.
 
-Flexbox: utilizado para organizar el encabezado, la sección de inicio y las tarjetas de productos.
+## Funcionalidades principales
 
-CSS Grid: utilizado para distribuir las tarjetas de reseñas.
+### Productos
+- Obtención de productos mediante una API REST.
+- Renderizado dinámico de productos en tarjetas.
+- Visualización de imágenes, nombres y precios.
+- Botón para agregar productos al carrito.
 
-Media Queries: utilizadas para adaptar el diseño a pantallas de diferente resolucion.
+### Carrito de compras
+- Agregar productos al carrito.
+- Aumentar y disminuir cantidades.
+- Eliminar productos individualmente.
+- Vaciar el carrito completo.
+- Actualización automática del contador.
+- Cálculo de subtotales y total de compra.
+- Persistencia mediante LocalStorage.
+- Simulación de compra con mensaje de confirmación.
 
-Google Fonts: utilizado para incorporar las tipografías Slabo 13px y Fleur De Leah.
+### Secciones adicionales
+- Página de inicio.
+- Sección de reseñas de clientes.
+- Formulario de contacto con validación.
+- Menú de navegación principal.
 
-Formspree: utilizado para procesar los mensajes enviados desde el formulario de contacto.
+## Diseño y accesibilidad
 
-Git y GitHub: utilizados para el control de versiones y el alojamiento del proyecto mediante GitHub Pages.
+- Diseño responsive mediante Flexbox, CSS Grid y Media Queries.
+- Etiquetas semánticas HTML5.
+- Texto alternativo en imágenes mediante `alt`.
+- Navegación accesible mediante teclado.
+- Indicadores visuales de foco.
+- Metaetiquetas para SEO.
+- Tipografías de Google Fonts.
 
-## Características
+## Instalación y ejecución
 
-- Navegación entre las diferentes secciones del sitio.
-- Presentación de la marca con texto, imagen y acceso al catálogo.
-- Catálogo de productos con imágenes, descripciones y precios.
-- Sección de reseñas de clientes organizada con CSS Grid.
-- Formulario de contacto conectado con Formspree.
-- Efectos visuales al pasar el cursor sobre determinados elementos.
-- Diseño adaptable mediante Media Queries, con ajustes específicos para pantallas de hasta 500 píxeles de ancho.
+1. Descargar o clonar el repositorio.
+2. Abrir la carpeta del proyecto.
+3. Abrir `index.html` en un navegador.
+4. Explorar las diferentes secciones de LiteStore.
+
+No es necesario instalar dependencias adicionales. Se requiere conexión a internet para cargar los productos de la API, Bootstrap y Google Fonts.
+
 ## Estructura del proyecto
-pre_entrega_TalentoTech/
+
+```text
+LiteStore/
 ├── index.html
 ├── styles.css
+├── script.js
 ├── README.md
 └── img/
-    ├── cafe-portada.jpg
-    ├── cafe-origen.jpg
-    ├── blend-casa.jpg
-    └── taza.jpg
-## Cómo ejecutar el proyecto
-1 - Clonar el repositorio o descargar sus archivos.
+    ├── portada.jpg
+    └── favicon.png
+```
 
-2 - Mantener las imágenes dentro de la carpeta img, respetando los nombres utilizados en el HTML.
+## Autor
 
-3 - Abrir index.html en un navegador web.
+**Augusto López**
 
-El formulario de contacto utiliza Formspree para procesar los mensajes enviados.
-## Sitio web
-https://auguss-lit3.github.io/pre_entrega_TalentoTech/
+Proyecto desarrollado en el marco del curso Front-End JS de Talento Tech.
+
+---
+
+© 2026 LiteStore. Todos los derechos reservados.
